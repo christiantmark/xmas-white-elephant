@@ -1,35 +1,16 @@
-const appetizers = [
-  { name: "Garlic Bread", emoji: "🥖", colors: ["#7c2d12", "#ea580c"] },
-  { name: "Chips & Guac", emoji: "🥑", colors: ["#14532d", "#22c55e"] },
-  { name: "Deviled Eggs", emoji: "🥚", colors: ["#713f12", "#facc15"] },
-  { name: "Mozzarella Sticks", emoji: "🧀", colors: ["#854d0e", "#f59e0b"] },
-  { name: "Bruschetta", emoji: "🍅", colors: ["#7f1d1d", "#ef4444"] },
-  { name: "Spinach Dip", emoji: "🥣", colors: ["#166534", "#4ade80"] }
+const nothingItem = { name: "Nothing", image: "assets/meals/nothing.svg" };
+const appItems = [
+  { name: "Appetizer of your choice", image: "assets/meals/appetizer-choice.svg" },
+  nothingItem
 ];
-
-const mains = [
-  { name: "Steak", emoji: "🥩", colors: ["#7f1d1d", "#b91c1c"] },
-  { name: "Salad", emoji: "🥗", colors: ["#166534", "#22c55e"] },
-  { name: "Chicken Pasta", emoji: "🐔", colors: ["#9a3412", "#ea580c"] },
-  { name: "Chicken Wings", emoji: "🍗", colors: ["#7c2d12", "#d97706"] },
-  { name: "Salmon and Rice", emoji: "🍣", colors: ["#0f766e", "#14b8a6"] },
-  { name: "Chicken Fried Rice", emoji: "🍚", colors: ["#92400e", "#eab308"] },
-  { name: "Chicken Quesadillas", emoji: "🌮", colors: ["#854d0e", "#f59e0b"] },
-  { name: "Loaded Baked Potato", emoji: "🥔", colors: ["#78350f", "#f59e0b"] },
-  { name: "Taco Night", emoji: "🌮", colors: ["#991b1b", "#ef4444"] },
-  { name: "Spaghetti & Meatballs", emoji: "🍝", colors: ["#7f1d1d", "#dc2626"] }
+const mainItems = [
+  { name: "Main of your choice", image: "assets/meals/main-choice.svg" },
+  nothingItem
 ];
-
-const desserts = [
-  { name: "Brownie Sundae", emoji: "🍨", colors: ["#4c1d95", "#7c3aed"] },
-  { name: "Chocolate Chip Cookies", emoji: "🍪", colors: ["#7c2d12", "#d97706"] },
-  { name: "Apple Crisp", emoji: "🍎", colors: ["#9a3412", "#ef4444"] },
-  { name: "Cinnamon Donuts", emoji: "🍩", colors: ["#854d0e", "#f59e0b"] },
-  { name: "Cheesecake Cups", emoji: "🍰", colors: ["#9f1239", "#f472b6"] },
-  { name: "Ice Cream Float", emoji: "🥤", colors: ["#1e3a8a", "#3b82f6"] }
+const dessertItems = [
+  { name: "Dessert of your choice", image: "assets/meals/dessert-choice.svg" },
+  nothingItem
 ];
-
-const nothingItem = { name: "NOTHING", emoji: "💨", colors: ["#1e293b", "#334155"] };
 
 const spinBtn = document.getElementById("risk-spin-btn");
 const statusLabel = document.getElementById("status");
@@ -51,14 +32,6 @@ function animateLever() {
   void lever.offsetWidth;
   lever.classList.add("pull");
 }
-
-function withImages(items) {
-  return items.map((item) => ({ ...item, image: mealAssetPath(item.name) }));
-}
-
-const appItems = withImages([...appetizers, nothingItem]);
-const mainItems = withImages([...mains, nothingItem]);
-const dessertItems = withImages([...desserts, nothingItem]);
 
 function makeStrip(items) {
   return Array.from({ length: reelCopies }, () => items).flat();
@@ -200,30 +173,30 @@ function getReelRowHeight(reel) {
 function spinReel(reel, itemCount, targetIndex, duration, loops) {
   const rowHeight = getReelRowHeight(reel);
   const finalIndex = loops * itemCount + targetIndex;
-  const distance = finalIndex * rowHeight;
+  const startIndex = Number(reel.dataset.currentIndex || 0);
+  const startOffset = startIndex * rowHeight;
+  const distance = (finalIndex - startIndex) * rowHeight;
   const start = performance.now();
+  reel.style.transform = `translateY(${-startOffset}px)`;
 
   return new Promise((resolve) => {
     const tick = (now) => {
       const elapsed = now - start;
       const t = Math.min(elapsed / duration, 1);
       const eased = easeOutCubic(t);
-      reel.style.transform = `translateY(${-distance * eased}px)`;
+      reel.style.transform = `translateY(${-startOffset - distance * eased}px)`;
 
       if (t < 1) {
         requestAnimationFrame(tick);
         return;
       }
 
+      reel.dataset.currentIndex = String(targetIndex);
       resolve();
     };
 
     requestAnimationFrame(tick);
   });
-}
-
-function randomIndex(max) {
-  return Math.floor(Math.random() * max);
 }
 
 spinBtn.addEventListener("click", async () => {
@@ -245,14 +218,12 @@ spinBtn.addEventListener("click", async () => {
   playSpinLoopPulse();
 
   const winFullCourse = Math.random() < 0.5;
-  const appTarget = winFullCourse ? randomIndex(appetizers.length) : appItems.length - 1;
-  const mainTarget = winFullCourse ? randomIndex(mains.length) : mainItems.length - 1;
-  const dessertTarget = winFullCourse ? randomIndex(desserts.length) : dessertItems.length - 1;
+  const target = winFullCourse ? 0 : 1;
 
   await Promise.all([
-    spinReel(appReel, appItems.length, appTarget, 2500, 6),
-    spinReel(mainReel, mainItems.length, mainTarget, 3200, 7),
-    spinReel(dessertReel, dessertItems.length, dessertTarget, 2850, 6)
+    spinReel(appReel, appItems.length, target, 2500, 6),
+    spinReel(mainReel, mainItems.length, target, 3200, 7),
+    spinReel(dessertReel, dessertItems.length, target, 2850, 6)
   ]);
 
   if (!winFullCourse) {
@@ -261,14 +232,10 @@ spinBtn.addEventListener("click", async () => {
     courseResult.textContent = "💨";
     playLoseSound();
   } else {
-    const appetizer = appetizers[appTarget].name;
-    const main = mains[mainTarget].name;
-    const dessert = desserts[dessertTarget].name;
-
     statusLabel.classList.add("win");
     statusLabel.textContent = "FULL COURSE";
     courseResult.classList.add("full");
-    courseResult.textContent = `${appetizer} • ${main} • ${dessert}`;
+    courseResult.textContent = "Appetizer of your choice • Main of your choice • Dessert of your choice";
     burstConfetti();
     playWinSound();
   }

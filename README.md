@@ -8,7 +8,7 @@ A simple GitHub Pages website for choosing holiday food with a slot-machine spin
 - After first spin: cartoon host asks if the player is feeling risky
 - If yes: link to a second page for a 3-reel risk spin
 - Risk spin outcome is 50/50:
-  - **Full course** (appetizer + main + dessert)
+  - **Full course** (an appetizer, main, and dessert of your choice)
   - **Nothing**
 - Celebration confetti on full-course wins
 - Built-in retro sound effects (always on)
