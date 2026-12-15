@@ -21,6 +21,8 @@ A simple GitHub Pages website for choosing holiday food with a slot-machine spin
 - `script.js` - first-page one-reel logic and host interaction
 - `risky.html` - second-page risk room
 - `risky.js` - 3-reel risk spin logic
+- `assets/meals/` - reusable meal illustrations for both pages
+- `assets/meals.js` - maps meal names to illustration paths
 
 ## Run on localhost
 

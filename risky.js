@@ -41,7 +41,7 @@ const confettiCanvas = document.getElementById("confetti-canvas");
 const lever = document.querySelector(".lever");
 const ctx = confettiCanvas.getContext("2d");
 
-const reelCopies = 7;
+const reelCopies = 8;
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 let isSpinning = false;
 
@@ -52,36 +52,8 @@ function animateLever() {
   lever.classList.add("pull");
 }
 
-function escapeXml(value) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&apos;");
-}
-
-function cardImage(item) {
-  const [c1, c2] = item.colors;
-  const safeName = escapeXml(item.name);
-  const svg = `
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 480'>
-  <defs>
-    <linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>
-      <stop offset='0%' stop-color='${c1}' />
-      <stop offset='100%' stop-color='${c2}' />
-    </linearGradient>
-  </defs>
-  <rect width='640' height='480' fill='url(#g)' />
-  <circle cx='560' cy='88' r='78' fill='rgba(255,255,255,0.12)' />
-  <text x='320' y='250' text-anchor='middle' font-size='180'>${item.emoji}</text>
-  <text x='320' y='428' text-anchor='middle' font-family='Arial, sans-serif' font-size='44' font-weight='800' fill='white'>${safeName}</text>
-</svg>`;
-  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
-}
-
 function withImages(items) {
-  return items.map((item) => ({ ...item, image: cardImage(item) }));
+  return items.map((item) => ({ ...item, image: mealAssetPath(item.name) }));
 }
 
 const appItems = withImages([...appetizers, nothingItem]);
