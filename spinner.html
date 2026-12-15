@@ -5,14 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dinner Slot Machine | Xmas White Elephant</title>
     <meta name="description" content="Spin the holiday slot machine to pick tonight's white elephant main course." />
-    <link rel="stylesheet" href="styles.css?v=3" />
+    <link rel="stylesheet" href="styles.css?v=4" />
   </head>
-  <body>
+  <body class="spinner-page">
     <main class="page">
       <header class="hero">
-        <p class="eyebrow">🎄 Xmas White Elephant 🎁</p>
-        <h1>Dinner Slot Machine</h1>
+        <p class="eyebrow">✦ &nbsp; A CHRISTMAS SURPRISE &nbsp; ✦</p>
+        <h1>Lucky Dinner <em>Slot Machine</em></h1>
+        <p class="hero-subtitle">A little holiday magic, served just for you.</p>
       </header>
+      <section class="guide-dialogue" aria-labelledby="guide-name">
+        <div class="guide-portrait" aria-hidden="true"><span>✦</span><div class="guide-face"><i></i></div></div>
+        <div class="guide-copy">
+          <p id="guide-name" class="guide-name">YOUR CHRISTMAS GUIDE <span aria-hidden="true">✳</span></p>
+          <p>Here it is! We’ve been building this Lucky Dinner Slot Machine, where you can spin for a treat.</p>
+          <p>Here are the meals you could land on: <span id="guide-meals"></span></p>
+        </div>
+      </section>
       <section class="slot-section" aria-labelledby="slot-title">
         <h2 id="slot-title" class="visually-hidden">Meal Spinner</h2>
         <canvas id="confetti-canvas" class="confetti" aria-hidden="true"></canvas>
@@ -48,6 +57,6 @@
       <p class="entrance-return"><a href="index.html">← Back to the village</a></p>
     </main>
     <script src="assets/meals.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=4"></script>
   </body>
 </html>

@@ -22,6 +22,153 @@ body {
   min-height: 100vh;
 }
 
+/* Continue the village's snowy Christmas evening behind the dinner machine. */
+.spinner-page {
+  background: #102e2e;
+}
+
+.spinner-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(9, 39, 38, 0.30), rgba(7, 29, 29, 0.76)),
+    url("assets/christmas-village.svg") center bottom / cover no-repeat;
+  pointer-events: none;
+}
+
+.spinner-page .page {
+  width: min(920px, 93vw);
+}
+
+.spinner-page .hero {
+  padding: 1.4rem 0 0.8rem;
+  text-shadow: 0 2px 18px #082522;
+}
+
+.spinner-page .eyebrow {
+  color: #e4bd70;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+}
+
+.spinner-page h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.spinner-page h1 em {
+  color: #e4c487;
+  font-weight: 400;
+}
+
+.hero-subtitle {
+  color: #d3e2d4;
+  font: 1rem Georgia, "Times New Roman", serif;
+  margin: 0.6rem 0 0;
+}
+
+.guide-dialogue {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+  padding: 1.25rem 1.4rem;
+  color: #293d32;
+  background: #f6eedc;
+  border: 5px solid #e8ddc6;
+  border-radius: 7px;
+  box-shadow: 0 18px 45px #061b1b80;
+}
+
+.guide-portrait {
+  width: 63px;
+  height: 63px;
+  flex: none;
+  position: relative;
+  overflow: hidden;
+  background: #c9ddd1;
+  border: 3px solid #fff9eb;
+  box-shadow: 0 0 0 1px #a6b9a7;
+}
+
+.guide-portrait > span {
+  position: absolute;
+  right: 5px;
+  top: 3px;
+  color: #f5f0cf;
+  font-size: 12px;
+}
+
+.guide-face {
+  position: absolute;
+  left: 16px;
+  top: 17px;
+  width: 28px;
+  height: 32px;
+  background: #e9b18b;
+  border: 5px solid #553d32;
+  border-bottom: 4px solid #9c4036;
+}
+
+.guide-face::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: -12px;
+  width: 30px;
+  height: 10px;
+  background: #ad493c;
+  border-top: 4px solid #f5f0dd;
+}
+
+.guide-face i {
+  display: block;
+  margin: 8px auto;
+  width: 14px;
+  height: 3px;
+  border-left: 3px solid #45322d;
+  border-right: 3px solid #45322d;
+}
+
+.guide-copy p {
+  margin: 0;
+  font: 1rem/1.5 Georgia, "Times New Roman", serif;
+}
+
+.guide-copy p + p {
+  margin-top: 0.55rem;
+}
+
+.guide-copy .guide-name {
+  margin: 0 0 0.45rem;
+  color: #a34838;
+  font: 700 0.58rem/1.4 Arial, sans-serif;
+  letter-spacing: 0.19em;
+}
+
+.guide-name span {
+  color: #ca9e52;
+}
+
+.spinner-page .meals {
+  background: rgba(15, 44, 39, 0.96);
+  border-color: rgba(232, 221, 198, 0.28);
+}
+
+.spinner-page .entrance-return a {
+  color: #f3d9a1;
+  text-underline-offset: 3px;
+}
+
+.spinner-page button:focus-visible,
+.spinner-page a:focus-visible {
+  outline: 3px solid #f6d88c;
+  outline-offset: 4px;
+}
+
 .page {
   width: min(920px, 93vw);
   margin: 0 auto;
@@ -475,6 +622,10 @@ h1 {
     --row-height: 200px;
   }
 
+  .spinner-page::before {
+    background-position: center, right bottom;
+  }
+
   .risky-page {
     --row-height: 175px;
   }
@@ -488,5 +639,30 @@ h1 {
   .spin-btn,
   .double-btn {
     width: min(330px, 100%);
+  }
+
+  .guide-dialogue {
+    gap: 0.8rem;
+    padding: 1rem;
+  }
+
+  .guide-portrait {
+    width: 48px;
+    height: 48px;
+  }
+
+  .guide-face {
+    transform: scale(0.75);
+    transform-origin: top left;
+    left: 11px;
+    top: 13px;
+  }
+
+  .guide-copy p {
+    font-size: 0.94rem;
+  }
+
+  .guide-copy .guide-name {
+    font-size: 0.58rem;
   }
 }

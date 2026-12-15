@@ -20,6 +20,7 @@ const riskNoBtn = document.getElementById("risk-no");
 const riskLink = document.getElementById("risk-link");
 const mainReel = document.getElementById("main-reel");
 const pickGrid = document.getElementById("pick-grid");
+const guideMeals = document.getElementById("guide-meals");
 const spinCounter = document.getElementById("spin-count");
 const lever = document.querySelector(".lever");
 
@@ -37,6 +38,8 @@ function animateLever() {
 }
 
 const mealImageMap = new Map(meals.map((meal) => [meal.name, mealAssetPath(meal.name)]));
+
+guideMeals.textContent = `${meals.slice(0, -1).map((meal) => meal.name).join(", ")}, and ${meals[meals.length - 1].name}.`;
 
 function renderReel(reel, items) {
   reel.textContent = "";
