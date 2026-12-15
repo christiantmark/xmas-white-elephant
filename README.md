@@ -1,0 +1,48 @@
+# Xmas White Elephant Meal Spinner
+
+A simple GitHub Pages website for choosing holiday food with a slot-machine spinner.
+
+## Features
+
+- First page: one-reel main-course slot spin
+- After first spin: cartoon host asks if the player is feeling risky
+- If yes: link to a second page for a 3-reel risk spin
+- Risk spin outcome is 50/50:
+  - **Full course** (appetizer + main + dessert)
+  - **Nothing**
+- Celebration confetti on full-course wins
+- Built-in retro sound effects (always on)
+- Visual picture grid of all possible main-course picks
+
+## Files
+
+- `index.html` - page structure
+- `styles.css` - styling
+- `script.js` - first-page one-reel logic and host interaction
+- `risky.html` - second-page risk room
+- `risky.js` - 3-reel risk spin logic
+
+## Run on localhost
+
+From this folder, run:
+
+`python3 -m http.server 4173`
+
+Then open:
+
+`http://localhost:4173`
+
+## Publish on GitHub Pages (no domain needed)
+
+1. Push this folder to a GitHub repository.
+2. In GitHub, open **Settings -> Pages**.
+3. Under **Build and deployment**, choose:
+   - **Source**: Deploy from a branch
+   - **Branch**: `main` (or your default branch)
+   - **Folder**: `/ (root)`
+4. Click **Save**.
+5. Wait for the Pages URL to appear.
+
+Your free URL will look like:
+
+`https://<your-username>.github.io/<repo-name>/`

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Double or Nothing - Xmas White Elephant</title>
+    <meta
+      name="description"
+      content="Risk round: spin for a full course meal or nothing."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="risky-page">
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">🎄 Xmas White Elephant 🎁</p>
+        <h1>Double or Nothing</h1>
+      </header>
+
+      <section class="slot-section" aria-labelledby="risk-title">
+        <h2 id="risk-title" class="visually-hidden">Risk Spin</h2>
+
+        <canvas id="confetti-canvas" class="confetti" aria-hidden="true"></canvas>
+
+        <div class="machine" role="region" aria-live="polite" aria-label="Double or nothing slot machine">
+          <div class="machine-top">
+            <p class="marquee">RISK ROOM</p>
+            <div class="lights" aria-hidden="true"></div>
+          </div>
+
+          <div class="window-wrap">
+            <div class="window-overlay"></div>
+
+            <div class="reel-window" aria-hidden="true">
+              <ul id="app-reel" class="reel"></ul>
+            </div>
+            <div class="reel-window" aria-hidden="true">
+              <ul id="main-reel" class="reel"></ul>
+            </div>
+            <div class="reel-window" aria-hidden="true">
+              <ul id="dessert-reel" class="reel"></ul>
+            </div>
+
+            <div class="window-center-line" aria-hidden="true"></div>
+          </div>
+
+          <div class="machine-bottom">
+            <div class="lever" aria-hidden="true">
+              <span class="lever-knob"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="button-row">
+            <button id="risk-spin-btn" class="spin-btn" type="button">SPIN RISK</button>
+          </div>
+          <p id="status" class="status">50 / 50 CHANCE</p>
+          <p id="course-result" class="course-result"></p>
+          <a class="risk-link" href="index.html">← Back to first spin</a>
+        </div>
+      </section>
+    </main>
+
+    <script src="risky.js"></script>
+  </body>
+</html>
