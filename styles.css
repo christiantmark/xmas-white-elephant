@@ -397,6 +397,15 @@ h1 {
   text-decoration: underline;
 }
 
+.entrance-return {
+  text-align: center;
+  margin: 1.5rem 0 0;
+}
+
+.entrance-return a {
+  color: #dbeafe;
+}
+
 .meals {
   background: var(--card);
   border: 1px solid var(--border);

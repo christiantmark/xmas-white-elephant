@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dinner Slot Machine | Xmas White Elephant</title>
+    <meta name="description" content="Spin the holiday slot machine to pick tonight's white elephant main course." />
+    <link rel="stylesheet" href="styles.css?v=3" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <p class="eyebrow">🎄 Xmas White Elephant 🎁</p>
+        <h1>Dinner Slot Machine</h1>
+      </header>
+      <section class="slot-section" aria-labelledby="slot-title">
+        <h2 id="slot-title" class="visually-hidden">Meal Spinner</h2>
+        <canvas id="confetti-canvas" class="confetti" aria-hidden="true"></canvas>
+        <div class="machine" role="region" aria-live="polite" aria-label="Meal slot machine cabinet">
+          <div class="machine-top"><p class="marquee">LUCKY DINNER</p><div class="lights" aria-hidden="true"></div></div>
+          <div class="window-wrap single">
+            <div class="window-overlay"></div>
+            <div class="reel-window main-reel" aria-hidden="true"><ul id="main-reel" class="reel"></ul></div>
+          </div>
+          <div class="machine-bottom"><div class="lever" aria-hidden="true"><span class="lever-knob"></span></div></div>
+        </div>
+        <div class="controls">
+          <div class="button-row"><button id="spin-btn" class="spin-btn" type="button">SPIN</button></div>
+          <p id="status" class="status">SPIN TO PLAY</p>
+          <p id="spin-count" class="spin-counter">Spins: 0</p>
+          <div id="risk-host" class="risk-host" aria-live="polite" hidden>
+            <div class="host-avatar" aria-hidden="true">🧑‍🍳</div>
+            <div class="host-copy">
+              <p id="course-result" class="course-result">Feeling risky?</p>
+              <div class="host-actions">
+                <button id="risk-yes" class="host-btn" type="button">Yes</button>
+                <button id="risk-no" class="host-btn ghost" type="button">Not now</button>
+              </div>
+              <a id="risk-link" class="risk-link" href="risky.html" hidden>Follow me! ➜</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="meals" aria-labelledby="meal-list-title">
+        <h2 id="meal-list-title">Possible Picks</h2>
+        <div id="pick-grid" class="pick-grid"></div>
+      </section>
+      <p class="entrance-return"><a href="index.html">← Back to the village</a></p>
+    </main>
+    <script src="assets/meals.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

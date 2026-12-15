@@ -4,7 +4,9 @@ A simple GitHub Pages website for choosing holiday food with a slot-machine spin
 
 ## Features
 
-- First page: one-reel main-course slot spin
+- First page: an original pixel-art Christmas village with a friendly guide
+- Use the arrow keys or hold the on-screen directional buttons to walk right to the spinner
+- The spinner page has a one-reel main-course slot spin
 - After first spin: cartoon host asks if the player is feeling risky
 - If yes: link to a second page for a 3-reel risk spin
 - Risk spin outcome is 50/50:
@@ -16,7 +18,8 @@ A simple GitHub Pages website for choosing holiday food with a slot-machine spin
 
 ## Files
 
-- `index.html` - page structure
+- `index.html`, `entrance.css`, and `entrance.js` - interactive village entrance
+- `spinner.html` - main-course slot machine
 - `styles.css` - styling
 - `script.js` - first-page one-reel logic and host interaction
 - `risky.html` - second-page risk room

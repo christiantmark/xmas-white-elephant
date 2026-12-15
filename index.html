@@ -1,78 +1,62 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Xmas White Elephant Meal Spinner</title>
-    <meta
-      name="description"
-      content="Spin the holiday slot machine to pick tonight's white elephant main course."
-    />
-    <link rel="stylesheet" href="styles.css?v=2" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#102f34" />
+    <meta name="description" content="A little Christmas adventure awaits." />
+    <title>A Little Christmas Surprise</title>
+    <link rel="stylesheet" href="entrance.css" />
+    <script src="entrance.js" defer></script>
   </head>
   <body>
     <main class="page">
-      <header class="hero">
-        <p class="eyebrow">🎄 Xmas White Elephant 🎁</p>
-        <h1>Dinner Slot Machine</h1>
+      <header class="topbar">
+        <a class="brand" href="index.html" aria-label="A Little Christmas Surprise, home"><span aria-hidden="true">✳</span> THE CHRISTMAS PROJECT</a>
+        <span class="top-note">A LITTLE HOLIDAY ADVENTURE <span aria-hidden="true">✦</span></span>
       </header>
-
-      <section class="slot-section" aria-labelledby="slot-title">
-        <h2 id="slot-title" class="visually-hidden">Meal Spinner</h2>
-
-        <canvas id="confetti-canvas" class="confetti" aria-hidden="true"></canvas>
-
-        <div class="machine" role="region" aria-live="polite" aria-label="Meal slot machine cabinet">
-          <div class="machine-top">
-            <p class="marquee">LUCKY DINNER</p>
-            <div class="lights" aria-hidden="true"></div>
+      <section class="adventure" aria-labelledby="page-title">
+        <div class="intro">
+          <div>
+            <p class="eyebrow"><span aria-hidden="true">✦</span> A LITTLE SOMETHING FOR YOU</p>
+            <h1 id="page-title">A little Christmas <em>surprise.</em></h1>
+            <p class="subtitle">A cozy corner of the world, made just for you.</p>
           </div>
-
-          <div class="window-wrap single">
-            <div class="window-overlay"></div>
-
-            <div class="reel-window main-reel" aria-hidden="true">
-              <ul id="main-reel" class="reel"></ul>
+          <div class="weather" aria-hidden="true"><span>❄</span><div>SNOWY EVENING<br /><strong>Somewhere magical</strong></div></div>
+        </div>
+        <div class="game-frame">
+          <div class="scene-top"><span><i></i> NORTH POLE NEIGHBORHOOD</span><span>✦ &nbsp; CHRISTMAS EVE</span></div>
+          <div class="scene-wrap">
+            <canvas id="world" width="960" height="500" role="img" aria-label="A snowy pixel-art village with a friendly guide and your character. The path leads right toward a Christmas surprise."></canvas>
+            <div class="scene-label" aria-hidden="true">✦ &nbsp; A LITTLE WINTER WALK &nbsp; ✦</div>
+          </div>
+          <div class="dialogue" aria-live="polite" aria-atomic="true">
+            <div class="portrait" aria-hidden="true"><span>✦</span><div class="portrait-face"><i></i></div></div>
+            <div class="dialogue-copy">
+              <p class="speaker">YOUR CHRISTMAS GUIDE <span>✳</span></p>
+              <p id="message">Merry Christmas! I’ve been building something special for you. Want to come see?</p>
             </div>
-
-            <div class="window-center-line" aria-hidden="true"></div>
+            <button type="button" id="start" class="start-button">Yes, let’s go! <span aria-hidden="true">→</span></button>
           </div>
-
-          <div class="machine-bottom">
-            <div class="lever" aria-hidden="true">
-              <span class="lever-knob"></span>
+        </div>
+        <div class="below-scene">
+          <div class="instructions" id="instructions">
+            <span class="instruction-icon" aria-hidden="true">✳</span>
+            <p><strong>A little adventure awaits</strong><br /><span>Say yes to start your winter walk.</span></p>
+          </div>
+          <div class="controls-area">
+            <p id="controls-label">MOVE YOUR CHARACTER</p>
+            <div class="dpad" role="group" aria-labelledby="controls-label">
+              <button type="button" data-direction="up" aria-label="Move up" disabled>▲</button>
+              <button type="button" data-direction="left" aria-label="Move left" disabled>◀</button>
+              <button type="button" data-direction="down" aria-label="Move down" disabled>▼</button>
+              <button type="button" data-direction="right" aria-label="Move right" disabled>▶</button>
             </div>
           </div>
         </div>
-
-        <div class="controls">
-          <div class="button-row">
-            <button id="spin-btn" class="spin-btn" type="button">SPIN</button>
-          </div>
-          <p id="status" class="status">SPIN TO PLAY</p>
-          <p id="spin-count" class="spin-counter">Spins: 0</p>
-
-          <div id="risk-host" class="risk-host" aria-live="polite" hidden>
-            <div class="host-avatar" aria-hidden="true">🧑‍🍳</div>
-            <div class="host-copy">
-              <p id="course-result" class="course-result">Feeling risky?</p>
-              <div class="host-actions">
-                <button id="risk-yes" class="host-btn" type="button">Yes</button>
-                <button id="risk-no" class="host-btn ghost" type="button">Not now</button>
-              </div>
-              <a id="risk-link" class="risk-link" href="risky.html" hidden>Follow me! ➜</a>
-            </div>
-          </div>
-        </div>
+        <p class="fallback">Prefer to skip the walk? <a href="spinner.html">Go straight to the surprise <span aria-hidden="true">↗</span></a></p>
       </section>
-
-      <section class="meals" aria-labelledby="meal-list-title">
-        <h2 id="meal-list-title">Possible Picks</h2>
-        <div id="pick-grid" class="pick-grid"></div>
-      </section>
+      <footer>MADE WITH <span aria-label="love">♥</span> &amp; A LITTLE CHRISTMAS MAGIC <span aria-hidden="true">✦</span></footer>
     </main>
-
-    <script src="assets/meals.js"></script>
-    <script src="script.js"></script>
   </body>
 </html>
