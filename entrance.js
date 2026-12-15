@@ -8,12 +8,10 @@
   const instructions = document.getElementById('instructions');
   const cabinPrompt = document.getElementById('cabin-prompt');
   const cabinStay = document.getElementById('cabin-stay');
-  const cabinDoor = document.getElementById('cabin-door');
   const cabinLock = document.getElementById('cabin-lock');
   const cabinCode = document.getElementById('cabin-code');
   const cabinLockMessage = document.getElementById('cabin-lock-message');
   const signPrompt = document.getElementById('sign-prompt');
-  const signButton = document.getElementById('read-sign');
   const signCode = document.getElementById('sign-code');
   const signClose = document.getElementById('sign-close');
   const passcode = '2412';
@@ -32,8 +30,6 @@
 
   function enableExploration() {
     buttons.forEach(button => { button.disabled = false; });
-    cabinDoor.disabled = false;
-    signButton.disabled = false;
   }
 
   function openCabin() {
@@ -63,7 +59,7 @@
     playing = true;
     start.hidden = true;
     message.textContent = 'Welcome back! Follow the snowy path to the right whenever you’re ready.';
-    instructions.innerHTML = '<span class="instruction-icon" aria-hidden="true">✳</span><p><strong>Explore the snowy village</strong><br /><span>Walk up to the sign and cabin door, or tap their labels. The sign has the cabin code.</span></p>';
+    instructions.innerHTML = '<span class="instruction-icon" aria-hidden="true">✳</span><p><strong>Explore the snowy village</strong><br /><span>Use the arrow keys or direction pad to walk up to the sign and cabin door. The sign has the cabin code.</span></p>';
     enableExploration();
   }
 
@@ -160,8 +156,8 @@
       // Re-arm only after leaving the area, so closing a dialog doesn't reopen it.
       if (player.y > 315 || player.x < 190 || player.x > 300) cabinArmed = true;
       if (player.y > 315 || player.x < 715 || player.x > 840) signArmed = true;
-      if (cabinArmed && player.moving && player.y <= 288 && player.x >= 205 && player.x <= 285) openCabin();
-      else if (signArmed && player.moving && player.y <= 288 && player.x >= 730 && player.x <= 825) openSign();
+      if (cabinArmed && dy < 0 && player.y <= 288 && player.x >= 205 && player.x <= 285) openCabin();
+      else if (signArmed && dy < 0 && player.y <= 288 && player.x >= 730 && player.x <= 825) openSign();
       // The guide stays a short distance ahead so the player can follow at their own pace.
       guide.moving = guide.x < 860 && guide.x - player.x < 160;
       if (guide.moving) { guide.x = Math.min(860, guide.x + 95 * delta); guide.facing = 'right'; }
@@ -175,7 +171,7 @@
     playing = true;
     start.hidden = true;
     message.textContent = 'Yay! The cabin is locked, but the sign down the path has a clue. Let’s explore!';
-    instructions.innerHTML = '<span class="instruction-icon" aria-hidden="true">✳</span><p><strong>Explore the snowy village</strong><br /><span>Use the arrows to walk up to the sign and cabin door, or tap their labels. The sign has the cabin code.</span></p>';
+    instructions.innerHTML = '<span class="instruction-icon" aria-hidden="true">✳</span><p><strong>Explore the snowy village</strong><br /><span>Use the arrow keys or direction pad to walk up to the sign and cabin door. The sign has the cabin code.</span></p>';
     enableExploration();
   });
 
@@ -198,8 +194,6 @@
   cabinPrompt.addEventListener('close', clearInput);
   signClose.addEventListener('click', () => signPrompt.close());
   signPrompt.addEventListener('close', clearInput);
-  cabinDoor.addEventListener('click', openCabin);
-  signButton.addEventListener('click', openSign);
   cabinLock.addEventListener('submit', event => {
     event.preventDefault();
     if (cabinCode.value.trim() !== passcode) {
