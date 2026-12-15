@@ -412,6 +412,23 @@ h1 {
   transition: transform 140ms ease, filter 140ms ease, opacity 140ms ease;
 }
 
+.bonus-spin-btn {
+  min-width: 220px;
+  padding: 1rem 1.4rem;
+  border: 1px solid #e8c986;
+  border-radius: 999px;
+  color: #fff3d4;
+  background: #315b4a;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.bonus-spin-btn:hover:enabled { background: #41735d; }
+.bonus-spin-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.bonus-spin-btn[hidden], .bonus-status[hidden] { display: none; }
+.bonus-status { margin: 0; color: #f9dfa1; font-size: 0.9rem; font-weight: 700; text-align: center; }
+
 .spin-btn {
   min-width: 220px;
   padding: 1.05rem 2.2rem;

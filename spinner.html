@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dinner Slot Machine | Xmas White Elephant</title>
     <meta name="description" content="Spin the holiday slot machine to pick tonight's white elephant main course." />
-    <link rel="stylesheet" href="styles.css?v=4" />
+    <link rel="stylesheet" href="styles.css?v=5" />
   </head>
   <body class="spinner-page">
     <main class="page">
@@ -34,7 +34,8 @@
           <div class="machine-bottom"><div class="lever" aria-hidden="true"><span class="lever-knob"></span></div></div>
         </div>
         <div class="controls">
-          <div class="button-row"><button id="spin-btn" class="spin-btn" type="button">SPIN</button></div>
+          <div class="button-row"><button id="spin-btn" class="spin-btn" type="button">SPIN</button><button id="bonus-spin-btn" class="bonus-spin-btn" type="button" hidden>✦ USE BONUS SPIN</button></div>
+          <p id="bonus-status" class="bonus-status" aria-live="polite" hidden></p>
           <p id="status" class="status">SPIN TO PLAY</p>
           <p id="spin-count" class="spin-counter">Spins: 0</p>
           <div id="risk-host" class="risk-host" aria-live="polite" hidden>
@@ -57,6 +58,6 @@
       <p class="entrance-return"><a href="index.html">← Back to the village</a></p>
     </main>
     <script src="assets/meals.js"></script>
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=5"></script>
   </body>
 </html>

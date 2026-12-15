@@ -12,6 +12,8 @@ const meals = [
 ];
 
 const spinBtn = document.getElementById("spin-btn");
+const bonusSpinBtn = document.getElementById("bonus-spin-btn");
+const bonusStatus = document.getElementById("bonus-status");
 const statusLabel = document.getElementById("status");
 const courseResult = document.getElementById("course-result");
 const riskHost = document.getElementById("risk-host");
@@ -29,6 +31,28 @@ const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
 let isSpinning = false;
 let spinCount = 0;
+const cabinKeyStorage = "christmas-cabin-key";
+
+function cabinKeyState() {
+  try {
+    return localStorage.getItem(cabinKeyStorage);
+  } catch (error) {
+    return null;
+  }
+}
+
+function updateBonus() {
+  const found = cabinKeyState() === "found";
+  bonusSpinBtn.hidden = !found;
+  bonusStatus.hidden = !found;
+  if (found) bonusStatus.textContent = "✦ Cabin key found: 1 bonus spin ready! Use it whenever you like.";
+}
+
+window.addEventListener("storage", (event) => {
+  if (event.key === cabinKeyStorage || event.key === null) updateBonus();
+});
+window.addEventListener("pageshow", updateBonus);
+updateBonus();
 
 function animateLever() {
   if (!lever) return;
@@ -165,14 +189,33 @@ function showRiskPrompt() {
   courseResult.textContent = "Feeling risky?";
 }
 
-spinBtn.addEventListener("click", async () => {
+async function spin(useBonus = false) {
   if (isSpinning) return;
 
+  if (useBonus) {
+    try {
+      if (localStorage.getItem(cabinKeyStorage) !== "found") {
+        updateBonus();
+        return;
+      }
+      localStorage.setItem(cabinKeyStorage, "used");
+    } catch (error) {
+      bonusStatus.hidden = false;
+      bonusStatus.textContent = "Your bonus spin could not be saved. Check your browser storage settings and try again.";
+      return;
+    }
+    updateBonus();
+    bonusStatus.hidden = false;
+    bonusStatus.textContent = "✦ Your cabin key bonus spin has been used. Regular spins are still available!";
+  }
+
+  isSpinning = true;
+  spinBtn.disabled = true;
+  bonusSpinBtn.disabled = true;
   if (audioCtx.state === "suspended") {
     await audioCtx.resume();
   }
 
-  isSpinning = true;
   spinCount += 1;
   spinCounter.textContent = `Spins: ${spinCount}`;
   spinBtn.disabled = true;
@@ -194,9 +237,13 @@ spinBtn.addEventListener("click", async () => {
   playWinSound();
 
   spinBtn.disabled = false;
+  bonusSpinBtn.disabled = false;
   spinBtn.textContent = "SPIN AGAIN";
   isSpinning = false;
-});
+}
+
+spinBtn.addEventListener("click", () => spin());
+bonusSpinBtn.addEventListener("click", () => spin(true));
 
 riskYesBtn.addEventListener("click", () => {
   courseResult.textContent = "Follow me!";

@@ -6,6 +6,17 @@
   const start = document.getElementById('start');
   const message = document.getElementById('message');
   const instructions = document.getElementById('instructions');
+  const cabinPrompt = document.getElementById('cabin-prompt');
+  const cabinStay = document.getElementById('cabin-stay');
+  const cabinDoor = document.getElementById('cabin-door');
+  const cabinLock = document.getElementById('cabin-lock');
+  const cabinCode = document.getElementById('cabin-code');
+  const cabinLockMessage = document.getElementById('cabin-lock-message');
+  const signPrompt = document.getElementById('sign-prompt');
+  const signButton = document.getElementById('read-sign');
+  const signCode = document.getElementById('sign-code');
+  const signClose = document.getElementById('sign-close');
+  const passcode = '2412';
   const buttons = [...document.querySelectorAll('[data-direction]')];
   const heldKeys = new Set();
   const heldPointers = new Map();
@@ -16,6 +27,45 @@
   let navigating = false;
   let previousTime = 0;
   let animationTime = 0;
+  let cabinArmed = true;
+  let signArmed = true;
+
+  function enableExploration() {
+    buttons.forEach(button => { button.disabled = false; });
+    cabinDoor.disabled = false;
+    signButton.disabled = false;
+  }
+
+  function openCabin() {
+    if (!playing || navigating || cabinPrompt.open || signPrompt.open) return;
+    cabinArmed = false;
+    player.moving = false;
+    clearInput();
+    cabinCode.value = '';
+    cabinCode.removeAttribute('aria-invalid');
+    cabinLockMessage.textContent = '';
+    cabinPrompt.showModal();
+    cabinCode.focus();
+  }
+
+  function openSign() {
+    if (!playing || navigating || cabinPrompt.open || signPrompt.open) return;
+    signArmed = false;
+    player.moving = false;
+    clearInput();
+    signCode.textContent = passcode;
+    signPrompt.showModal();
+  }
+
+  if (new URLSearchParams(window.location.search).get('from') === 'cabin') {
+    player.y = 310;
+    cabinArmed = false;
+    playing = true;
+    start.hidden = true;
+    message.textContent = 'Welcome back! Follow the snowy path to the right whenever you’re ready.';
+    instructions.innerHTML = '<span class="instruction-icon" aria-hidden="true">✳</span><p><strong>Explore the snowy village</strong><br /><span>Walk up to the sign and cabin door, or tap their labels. The sign has the cabin code.</span></p>';
+    enableExploration();
+  }
 
   ctx.imageSmoothingEnabled = false;
   const rect = (color, x, y, w, h) => { ctx.fillStyle = color; ctx.fillRect(Math.round(x), Math.round(y), w, h); };
@@ -96,7 +146,7 @@
     const delta = previousTime ? Math.min((time - previousTime) / 1000, 0.05) : 0;
     previousTime = time;
     animationTime = time;
-    if (playing && !navigating) {
+    if (playing && !navigating && !cabinPrompt.open && !signPrompt.open) {
       const active = new Set([...heldKeys, ...heldPointers.values()]);
       let dx = Number(active.has('right')) - Number(active.has('left'));
       let dy = Number(active.has('down')) - Number(active.has('up'));
@@ -107,6 +157,11 @@
         player.y = Math.max(280, Math.min(412, player.y + dy * 155 * delta));
         player.facing = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up');
       }
+      // Re-arm only after leaving the area, so closing a dialog doesn't reopen it.
+      if (player.y > 315 || player.x < 190 || player.x > 300) cabinArmed = true;
+      if (player.y > 315 || player.x < 715 || player.x > 840) signArmed = true;
+      if (cabinArmed && player.moving && player.y <= 288 && player.x >= 205 && player.x <= 285) openCabin();
+      else if (signArmed && player.moving && player.y <= 288 && player.x >= 730 && player.x <= 825) openSign();
       // The guide stays a short distance ahead so the player can follow at their own pace.
       guide.moving = guide.x < 860 && guide.x - player.x < 160;
       if (guide.moving) { guide.x = Math.min(860, guide.x + 95 * delta); guide.facing = 'right'; }
@@ -119,14 +174,14 @@
   start.addEventListener('click', () => {
     playing = true;
     start.hidden = true;
-    message.textContent = 'Yay! Follow me down the snowy path to the right. Your surprise is just ahead!';
-    instructions.innerHTML = '<span class="instruction-icon" aria-hidden="true">✳</span><p><strong>Follow your guide to the right</strong><br /><span>Use the arrow keys or hold the direction buttons to walk.</span></p>';
-    buttons.forEach(button => { button.disabled = false; });
+    message.textContent = 'Yay! The cabin is locked, but the sign down the path has a clue. Let’s explore!';
+    instructions.innerHTML = '<span class="instruction-icon" aria-hidden="true">✳</span><p><strong>Explore the snowy village</strong><br /><span>Use the arrows to walk up to the sign and cabin door, or tap their labels. The sign has the cabin code.</span></p>';
+    enableExploration();
   });
 
   window.addEventListener('keydown', event => {
     const direction = keys[event.key];
-    if (!direction || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (!direction || cabinPrompt.open || signPrompt.open || event.altKey || event.ctrlKey || event.metaKey) return;
     event.preventDefault();
     if (playing) heldKeys.add(direction);
   });
@@ -139,6 +194,28 @@
     heldKeys.clear(); heldPointers.clear();
     buttons.forEach(button => button.classList.remove('pressed'));
   }
+  cabinStay.addEventListener('click', () => cabinPrompt.close());
+  cabinPrompt.addEventListener('close', clearInput);
+  signClose.addEventListener('click', () => signPrompt.close());
+  signPrompt.addEventListener('close', clearInput);
+  cabinDoor.addEventListener('click', openCabin);
+  signButton.addEventListener('click', openSign);
+  cabinLock.addEventListener('submit', event => {
+    event.preventDefault();
+    if (cabinCode.value.trim() !== passcode) {
+      cabinLockMessage.textContent = 'That code didn’t work. Check the sign and try again!';
+      cabinCode.setAttribute('aria-invalid', 'true');
+      cabinCode.focus();
+      return;
+    }
+    cabinCode.removeAttribute('aria-invalid');
+    navigating = true;
+    window.location.assign('cabin.html');
+  });
+  cabinCode.addEventListener('input', () => {
+    cabinCode.removeAttribute('aria-invalid');
+    cabinLockMessage.textContent = '';
+  });
   window.addEventListener('blur', clearInput);
   document.addEventListener('visibilitychange', () => { if (document.hidden) clearInput(); });
   buttons.forEach(button => {
