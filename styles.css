@@ -7,7 +7,7 @@
   --border: rgba(255, 255, 255, 0.12);
   --shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
   --radius: 22px;
-  --row-height: 132px;
+  --row-height: 220px;
 }
 
 * {
@@ -96,9 +96,9 @@ h1 {
 
 .window-wrap {
   position: relative;
-  height: calc(var(--row-height) + 30px);
+  min-height: calc(var(--row-height) + 2rem);
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.6rem;
   align-items: center;
   padding: 0.95rem 0.75rem;
@@ -143,7 +143,9 @@ h1 {
 .reel-card {
   height: 100%;
   display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) 2.8rem;
+  justify-items: center;
   overflow: hidden;
   background: #0a1322;
 }
@@ -152,17 +154,24 @@ h1 {
   width: 100%;
   height: 100%;
   min-height: 0;
+  min-width: 0;
   object-fit: contain;
   object-position: center;
   display: block;
-  padding: 0.18rem 0.25rem 0.1rem;
+  padding: 0.35rem;
 }
 
 .reel-card span {
-  padding: 0.3rem 0.45rem 0.34rem;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.3rem;
   font-size: 0.75rem;
   font-weight: 800;
   text-align: center;
+  line-height: 1.15;
   letter-spacing: 0.01em;
   color: #fff;
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
@@ -175,10 +184,10 @@ h1 {
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    rgba(4, 9, 20, 0.9) 0%,
-    rgba(4, 9, 20, 0.15) 31%,
-    rgba(4, 9, 20, 0.15) 69%,
-    rgba(4, 9, 20, 0.9) 100%
+    rgba(4, 9, 20, 0.25) 0%,
+    transparent 15%,
+    transparent 85%,
+    rgba(4, 9, 20, 0.25) 100%
   );
   z-index: 4;
 }
@@ -418,7 +427,7 @@ h1 {
   width: 100%;
   display: block;
   aspect-ratio: 4 / 3;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .pick-card p {
@@ -430,7 +439,7 @@ h1 {
 }
 
 .risky-page {
-  --row-height: 120px;
+  --row-height: 220px;
 }
 
 .visually-hidden {
@@ -454,7 +463,11 @@ h1 {
 
 @media (max-width: 720px) {
   :root {
-    --row-height: 112px;
+    --row-height: 200px;
+  }
+
+  .risky-page {
+    --row-height: 175px;
   }
 
   .button-row {
