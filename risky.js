@@ -25,6 +25,47 @@ const ctx = confettiCanvas.getContext("2d");
 const reelCopies = 8;
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 let isSpinning = false;
+let hasSpun = false;
+const riskStorage = "christmas-risk-result";
+
+function savedResult() {
+  try {
+    return localStorage.getItem(riskStorage);
+  } catch (error) {
+    return null;
+  }
+}
+
+function saveResult(value) {
+  try {
+    localStorage.setItem(riskStorage, value);
+  } catch (error) {
+    // Without storage, the limit only lasts until the page is reloaded.
+  }
+}
+
+function showResult(won) {
+  statusLabel.classList.add(won ? "win" : "lose");
+  statusLabel.textContent = won ? "FULL COURSE" : "NOTHING";
+  courseResult.classList.toggle("full", won);
+  courseResult.textContent = won
+    ? "Appetizer of your choice • Main of your choice • Dessert of your choice"
+    : "💨";
+  spinBtn.disabled = true;
+  spinBtn.textContent = "SPIN USED";
+}
+
+function restoreResult() {
+  const saved = savedResult();
+  if (saved !== "win" && saved !== "lose") return;
+  hasSpun = true;
+  for (const reel of [appReel, mainReel, dessertReel]) {
+    const index = saved === "win" ? 0 : 1;
+    reel.dataset.currentIndex = String(index);
+    reel.style.transform = `translateY(${-index * getReelRowHeight(reel)}px)`;
+  }
+  showResult(saved === "win");
+}
 
 function animateLever() {
   if (!lever) return;
@@ -200,13 +241,13 @@ function spinReel(reel, itemCount, targetIndex, duration, loops) {
 }
 
 spinBtn.addEventListener("click", async () => {
-  if (isSpinning) return;
-
-  if (audioCtx.state === "suspended") {
-    await audioCtx.resume();
+  if (isSpinning || hasSpun || savedResult()) {
+    restoreResult();
+    return;
   }
 
   isSpinning = true;
+  hasSpun = true;
   spinBtn.disabled = true;
   spinBtn.textContent = "SPINNING...";
   statusLabel.classList.remove("win", "lose");
@@ -219,6 +260,10 @@ spinBtn.addEventListener("click", async () => {
 
   const winFullCourse = Math.random() < 0.5;
   const target = winFullCourse ? 0 : 1;
+  saveResult(winFullCourse ? "win" : "lose");
+  if (audioCtx.state === "suspended") {
+    await audioCtx.resume();
+  }
 
   await Promise.all([
     spinReel(appReel, appItems.length, target, 2500, 6),
@@ -226,23 +271,19 @@ spinBtn.addEventListener("click", async () => {
     spinReel(dessertReel, dessertItems.length, target, 2850, 6)
   ]);
 
-  if (!winFullCourse) {
-    statusLabel.classList.add("lose");
-    statusLabel.textContent = "NOTHING";
-    courseResult.textContent = "💨";
-    playLoseSound();
-  } else {
-    statusLabel.classList.add("win");
-    statusLabel.textContent = "FULL COURSE";
-    courseResult.classList.add("full");
-    courseResult.textContent = "Appetizer of your choice • Main of your choice • Dessert of your choice";
+  showResult(winFullCourse);
+  if (winFullCourse) {
     burstConfetti();
     playWinSound();
+  } else {
+    playLoseSound();
   }
-
-  spinBtn.disabled = false;
-  spinBtn.textContent = "SPIN RISK";
   isSpinning = false;
+});
+
+restoreResult();
+window.addEventListener("pageshow", () => {
+  if (!isSpinning) restoreResult();
 });
 
 resizeConfettiCanvas();
