@@ -31,6 +31,7 @@ const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
 let isSpinning = false;
 let spinCount = 0;
+let mainUsed = false;
 const cabinKeyStorage = "christmas-cabin-key";
 
 function cabinKeyState() {
@@ -186,11 +187,12 @@ function showRiskPrompt() {
   riskLink.hidden = true;
   riskYesBtn.hidden = false;
   riskNoBtn.hidden = false;
-  courseResult.textContent = "Feeling risky?";
+  courseResult.textContent = "Feeling lucky?";
 }
 
 async function spin(useBonus = false) {
   if (isSpinning) return;
+  if (!useBonus && mainUsed) return;
 
   if (useBonus) {
     try {
@@ -206,7 +208,7 @@ async function spin(useBonus = false) {
     }
     updateBonus();
     bonusStatus.hidden = false;
-    bonusStatus.textContent = "✦ Your cabin key bonus spin has been used. Regular spins are still available!";
+    bonusStatus.textContent = "✦ Your cabin key bonus spin has been used.";
   }
 
   isSpinning = true;
@@ -231,14 +233,15 @@ async function spin(useBonus = false) {
 
   statusLabel.classList.add("win");
   statusLabel.textContent = meals[winningIndex].name;
-  if (spinCount === 1) {
+  if (!useBonus) mainUsed = true;
+  if (mainUsed && cabinKeyState() !== "found") {
     showRiskPrompt();
   }
   playWinSound();
 
-  spinBtn.disabled = false;
+  spinBtn.disabled = mainUsed;
   bonusSpinBtn.disabled = false;
-  spinBtn.textContent = "SPIN AGAIN";
+  spinBtn.textContent = mainUsed ? "SPIN USED" : "SPIN";
   isSpinning = false;
 }
 

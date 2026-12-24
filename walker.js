@@ -3,7 +3,7 @@
   const walker = document.getElementById("walker");
   const machine = stage && stage.querySelector(".machine");
   if (!stage || !walker || !machine) return;
-  const pad = [...document.querySelectorAll(".walk-pad [data-direction]")];
+  const pad = [...document.querySelectorAll(".dpad [data-direction]")];
   const keyMap = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
   const heldKeys = new Set();
   const heldPointers = new Map();
@@ -42,7 +42,7 @@
     if (dx || dy) {
       const len = Math.hypot(dx, dy);
       const nx = Math.max(16, Math.min(w - 16, pos.x + (dx / len) * speed * dt));
-      const ny = Math.max(48, Math.min(h - 8, pos.y + (dy / len) * speed * dt));
+      const ny = Math.max(84, Math.min(h - 8, pos.y + (dy / len) * speed * dt));
       if (!blocked(nx, pos.y)) pos.x = nx;
       if (!blocked(pos.x, ny)) pos.y = ny;
     }
