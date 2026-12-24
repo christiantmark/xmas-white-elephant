@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#102f34" />
     <meta name="description" content="Explore a cozy Christmas cabin and see what little surprises are tucked away." />
     <title>The Cozy Cabin | A Little Christmas Surprise</title>
-    <link rel="stylesheet" href="cabin.css" />
-    <script src="cabin.js" defer></script>
+    <link rel="stylesheet" href="cabin.css?v=2" />
+    <script src="cabin.js?v=2" defer></script>
   </head>
   <body>
     <main class="page">
@@ -79,13 +79,19 @@
               <path d="M729 242h52v18h-52zM787 237h35v23h-35z" fill="#b78c5d"/><path d="M734 246h42v3h-42zM792 242h25v3h-25z" fill="#e0bc87"/>
               <!-- Trash can, with obvious sparkle -->
               <path d="M828 326h62l-6 69h-50z" fill="#586d61"/><path d="M835 334h48l-4 53h-40z" fill="#829686"/><path d="M845 342h5v33h-5zM861 342h5v33h-5zM876 342h5v33h-5z" fill="#637c6c"/>
-              <path d="M824 317h70v12h-70zM844 310h31v7h-31z" fill="#3e554c"/><path d="M905 295h5v9h9v5h-9v9h-5v-9h-9v-5h9zM816 295h4v5h5v4h-5v5h-4v-5h-5v-4h5z" fill="#ffe5a0"/>
+              <path d="M824 317h70v12h-70zM844 310h31v7h-31z" fill="#3e554c"/>
+              <!-- The player enters through the lower doorway and moves around the room. -->
+              <g id="player" transform="translate(480 455)">
+                <ellipse cx="0" cy="-2" rx="17" ry="5" fill="#674631" opacity=".55"/>
+                <rect x="-11" y="-21" width="8" height="18" fill="#45362d"/><rect x="3" y="-21" width="8" height="18" fill="#45362d"/>
+                <rect x="-14" y="-44" width="28" height="24" rx="2" fill="#406f69"/><rect x="-3" y="-42" width="6" height="19" fill="#f3e8cd"/>
+                <rect x="-11" y="-63" width="22" height="20" fill="#efbd98"/><rect x="-12" y="-66" width="24" height="6" fill="#68483b"/>
+                <rect x="-14" y="-73" width="28" height="9" fill="#447b70"/><rect x="-9" y="-79" width="18" height="7" fill="#447b70"/>
+                <rect x="-14" y="-65" width="28" height="4" fill="#f9f4df"/><rect x="8" y="-80" width="6" height="6" fill="#f9f4df"/>
+                <rect x="-7" y="-56" width="3" height="3" fill="#3d342d"/><rect x="4" y="-56" width="3" height="3" fill="#3d342d"/>
+              </g>
             </svg>
-            <div class="scene-label" aria-hidden="true">✦ &nbsp; EXPLORE THE CABIN &nbsp; ✦</div>
-            <button type="button" class="hotspot hotspot-moose" data-inspect="moose" aria-label="Inspect the moose portrait"><span aria-hidden="true">✦</span></button>
-            <button type="button" class="hotspot hotspot-fireplace" data-inspect="fireplace" aria-label="Inspect the fireplace"><span aria-hidden="true">✦</span></button>
-            <button type="button" class="hotspot hotspot-chair" data-inspect="chair" aria-label="Inspect the armchair"><span aria-hidden="true">✦</span></button>
-            <button type="button" class="hotspot hotspot-trash" data-inspect="trash" aria-label="Search the sparkling trash can"><span aria-hidden="true">✦</span></button>
+            <div class="scene-label" aria-hidden="true">✦ &nbsp; CHRISTMAS EVE &nbsp; ✦</div>
           </div>
           <div class="dialogue" role="status" aria-live="polite" aria-atomic="true">
             <div class="portrait" aria-hidden="true"><span>✦</span><div class="portrait-face"><i></i></div></div>
@@ -98,15 +104,17 @@
         </div>
 
         <div class="explore-panel">
-          <div class="instructions"><span class="instruction-icon" aria-hidden="true">✳</span><p><strong>Take a look around</strong><br /><span>Click or tap a sparkle, or use Tab and Enter/Space. No walking needed!</span></p></div>
-          <p id="key-status" class="key-status">✧ &nbsp; A LITTLE SECRET AWAITS</p>
+          <div class="instructions"><span class="instruction-icon" aria-hidden="true">✳</span><p><strong>Make yourself at home</strong><br /><span>Use the arrow keys or hold a direction below to walk around.</span></p></div>
+          <p id="key-status" class="key-status" aria-live="polite" hidden></p>
         </div>
-        <div class="inspect-list" role="group" aria-label="Things to inspect">
-          <span>EXPLORE</span>
-          <button type="button" data-inspect="fireplace">Fireplace</button>
-          <button type="button" data-inspect="moose">Moose portrait</button>
-          <button type="button" data-inspect="chair">Armchair</button>
-          <button type="button" data-inspect="trash">✦ Search the trash can</button>
+        <div class="controls-area">
+          <p id="controls-label">MOVE YOUR CHARACTER</p>
+          <div class="dpad" role="group" aria-labelledby="controls-label">
+            <button type="button" data-direction="up" aria-label="Move up">▲</button>
+            <button type="button" data-direction="left" aria-label="Move left">◀</button>
+            <button type="button" data-direction="down" aria-label="Move down">▼</button>
+            <button type="button" data-direction="right" aria-label="Move right">▶</button>
+          </div>
         </div>
         <nav class="journeys" aria-label="Continue your adventure">
           <a href="index.html?from=cabin">← Back to the village</a>

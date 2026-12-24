@@ -21,7 +21,7 @@ A simple GitHub Pages website for choosing holiday food with a slot-machine spin
 ## Files
 
 - `index.html`, `entrance.css`, and `entrance.js` - interactive village entrance
-- `cabin.html`, `cabin.css`, and `cabin.js` - interactive cabin and hidden key
+- `cabin.html`, `cabin.css`, and `cabin.js` - walkable cabin interior with proximity interactions and a hidden key
 - `spinner.html` - main-course slot machine
 - `styles.css` - styling
 - `script.js` - first-page one-reel logic and host interaction
