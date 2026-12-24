@@ -683,3 +683,13 @@ h1 {
     font-size: 0.58rem;
   }
 }
+.stage{position:relative;padding:70px 64px 90px}
+.walker{position:absolute;width:28px;height:44px;transform:translate(-50%,-100%);z-index:5;pointer-events:none}
+.walker i{position:absolute;display:block}
+.w-hat{left:3px;top:0;width:22px;height:9px;background:#c81e3a;border-top:3px solid #fff}
+.w-head{left:6px;top:9px;width:16px;height:14px;background:#e9b18b;border:2px solid #553d32}
+.w-body{left:2px;top:23px;width:24px;height:21px;background:#2f6b4a;border:3px solid #1e3f2e}
+.walk-pad{display:grid;grid-template-columns:repeat(4,48px);gap:6px;justify-content:center;margin:.6rem 0}
+.walk-pad button{height:44px;border-radius:8px;border:2px solid #f59e0b;background:#6f1028;color:#fff;touch-action:none}
+.walk-pad button.pressed{background:#c81e3a}
+@media(max-width:560px){.stage{padding:60px 22px 80px}}
