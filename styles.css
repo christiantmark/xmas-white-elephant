@@ -692,3 +692,14 @@ h1 {
 .dpad button:active,.dpad button.pressed{background:#c9a763;color:#1c392f}
 .dpad [data-direction=up]{grid-column:2}.dpad [data-direction=left]{grid-column:1;grid-row:2}.dpad [data-direction=down]{grid-column:2;grid-row:2}.dpad [data-direction=right]{grid-column:3;grid-row:2}
 @media(max-width:560px){.stage{padding:90px 22px 100px}.controls-area{flex-direction:column;gap:8px}}
+.friend{position:absolute;right:18%;bottom:6px;width:48px;height:88px;z-index:4}
+.friend svg{display:block}
+.friend.cheering svg{animation:friend-hop .5s steps(2) infinite}
+@keyframes friend-hop{50%{transform:translateY(-8px)}}
+.risk-host.friend-bubble{position:relative;display:block;max-width:360px;margin:8px 6% 0 auto;padding:14px 18px;border:3px solid #c9a763;border-radius:10px;background:#fff8e8;color:#2b332e;text-align:center}
+.risk-host.friend-bubble[hidden]{display:none}
+.friend-bubble::before{content:'';position:absolute;right:22%;top:-11px;width:16px;height:16px;background:#fff8e8;border-left:3px solid #c9a763;border-top:3px solid #c9a763;transform:rotate(45deg)}
+.friend-bubble .course-result,.friend-bubble .risk-link{color:#2b332e}
+.friend-bubble .host-actions{justify-content:center}
+.friend-bubble .host-btn.ghost{color:#2b332e;border-color:#2b332e}
+.bubble-name{margin:0 0 4px;color:#a34838;font:700 10px Arial,sans-serif;letter-spacing:.14em}

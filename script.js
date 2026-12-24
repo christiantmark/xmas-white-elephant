@@ -188,6 +188,7 @@ function showRiskPrompt() {
   riskYesBtn.hidden = false;
   riskNoBtn.hidden = false;
   courseResult.textContent = "Feeling lucky?";
+  riskHost.scrollIntoView({ behavior: "smooth", block: "nearest" });
 }
 
 async function spin(useBonus = false) {
@@ -227,10 +228,12 @@ async function spin(useBonus = false) {
   riskHost.hidden = true;
 
   animateLever();
+  document.getElementById("friend").classList.add("cheering");
   playSpinLoopPulse();
   const winningIndex = Math.floor(Math.random() * meals.length);
   await spinReel(mainReel, meals.length, winningIndex, 3200, 7);
 
+  document.getElementById("friend").classList.remove("cheering");
   statusLabel.classList.add("win");
   statusLabel.textContent = meals[winningIndex].name;
   if (!useBonus) mainUsed = true;
@@ -256,5 +259,6 @@ riskYesBtn.addEventListener("click", () => {
 });
 
 riskNoBtn.addEventListener("click", () => {
-  riskHost.hidden = true;
+  courseResult.textContent = "No rush. I’ll be right here when you’re ready.";
+  riskNoBtn.hidden = true;
 });

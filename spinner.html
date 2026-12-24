@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Dinner Slot Machine | Xmas White Elephant</title>
     <meta name="description" content="Spin the holiday slot machine to pick tonight's white elephant main course." />
-    <link rel="stylesheet" href="styles.css?v=8" />
+    <link rel="stylesheet" href="styles.css?v=9" />
   </head>
   <body class="spinner-page">
     <main class="page">
@@ -35,6 +35,18 @@
           <div class="machine-bottom"><div class="lever" aria-hidden="true"><span class="lever-knob"></span></div></div>
         </div>
         <div id="walker" class="walker" aria-hidden="true"><svg viewBox="-18 -82 36 84" width="36" height="84"><ellipse cx="0" cy="-2" rx="17" ry="5" fill="#674631" opacity=".55"/><rect x="-11" y="-21" width="8" height="18" fill="#45362d"/><rect x="3" y="-21" width="8" height="18" fill="#45362d"/><rect x="-14" y="-44" width="28" height="24" rx="2" fill="#406f69"/><rect x="-3" y="-42" width="6" height="19" fill="#f3e8cd"/><rect x="-11" y="-63" width="22" height="20" fill="#efbd98"/><rect x="-12" y="-66" width="24" height="6" fill="#68483b"/><rect x="-14" y="-73" width="28" height="9" fill="#447b70"/><rect x="-9" y="-79" width="18" height="7" fill="#447b70"/><rect x="-14" y="-65" width="28" height="4" fill="#f9f4df"/><rect x="8" y="-80" width="6" height="6" fill="#f9f4df"/><rect x="-7" y="-56" width="3" height="3" fill="#3d342d"/><rect x="4" y="-56" width="3" height="3" fill="#3d342d"/></svg></div>
+        <div id="friend" class="friend" aria-hidden="true"><svg viewBox="-18 -62 36 66" width="48" height="88"><rect x="-13" y="-3" width="26" height="6" fill="#8cae9e"/><rect x="-10" y="-14" width="8" height="11" fill="#483c36"/><rect x="2" y="-14" width="8" height="11" fill="#483c36"/><rect x="-13" y="-32" width="26" height="20" fill="#b54d3d"/><rect x="-3" y="-30" width="6" height="15" fill="#f3e8cd"/><rect x="-16" y="-29" width="5" height="14" fill="#b54d3d"/><rect x="11" y="-29" width="5" height="14" fill="#b54d3d"/><rect x="-10" y="-48" width="20" height="17" fill="#efbd98"/><rect x="-11" y="-50" width="22" height="6" fill="#68483b"/><rect x="-12" y="-55" width="24" height="8" fill="#a84236"/><rect x="-8" y="-60" width="16" height="6" fill="#a84236"/><rect x="-12" y="-51" width="24" height="4" fill="#f9f4df"/><rect x="7" y="-61" width="5" height="5" fill="#f9f4df"/><rect x="-6" y="-43" width="3" height="3" fill="#3d342d"/><rect x="3" y="-43" width="3" height="3" fill="#3d342d"/><rect x="-2" y="-38" width="4" height="2" fill="#bd766a"/></svg></div>
+        </div>
+        <div id="risk-host" class="risk-host friend-bubble" aria-live="polite" hidden>
+          <div class="host-copy">
+            <p class="bubble-name">YOUR CHRISTMAS GUIDE</p>
+            <p id="course-result" class="course-result">Feeling lucky?</p>
+            <div class="host-actions">
+              <button id="risk-yes" class="host-btn" type="button">Yes</button>
+              <button id="risk-no" class="host-btn ghost" type="button">Not now</button>
+            </div>
+            <a id="risk-link" class="risk-link" href="risky.html" hidden>Follow me! ➜</a>
+          </div>
         </div>
         <div class="controls-area">
           <p id="controls-label">MOVE YOUR CHARACTER</p>
@@ -50,17 +62,6 @@
           <p id="bonus-status" class="bonus-status" aria-live="polite" hidden></p>
           <p id="status" class="status">SPIN TO PLAY</p>
           <p id="spin-count" class="spin-counter">Spins: 0</p>
-          <div id="risk-host" class="risk-host" aria-live="polite" hidden>
-            <div class="host-avatar" aria-hidden="true">🧑‍🍳</div>
-            <div class="host-copy">
-              <p id="course-result" class="course-result">Feeling risky?</p>
-              <div class="host-actions">
-                <button id="risk-yes" class="host-btn" type="button">Yes</button>
-                <button id="risk-no" class="host-btn ghost" type="button">Not now</button>
-              </div>
-              <a id="risk-link" class="risk-link" href="risky.html" hidden>Follow me! ➜</a>
-            </div>
-          </div>
         </div>
       </section>
       <section class="meals" aria-labelledby="meal-list-title">
@@ -70,7 +71,7 @@
       <p class="entrance-return"><a href="index.html">← Back to the village</a></p>
     </main>
     <script src="assets/meals.js"></script>
-    <script src="script.js?v=8"></script>
-    <script src="walker.js?v=3"></script>
+    <script src="script.js?v=9"></script>
+    <script src="walker.js?v=4"></script>
   </body>
 </html>

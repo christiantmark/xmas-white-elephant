@@ -2,7 +2,8 @@
   const stage = document.getElementById("stage");
   const walker = document.getElementById("walker");
   const machine = stage && stage.querySelector(".machine");
-  if (!stage || !walker || !machine) return;
+  const friend = document.getElementById("friend");
+  if (!stage || !walker || !machine || !friend) return;
   const pad = [...document.querySelectorAll(".dpad [data-direction]")];
   const keyMap = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
   const heldKeys = new Set();
@@ -22,7 +23,10 @@
 
   const blocked = (x, y) => {
     const m = box();
-    return x > m.l && x < m.r && y > m.t && y < m.b;
+    const f = friend.getBoundingClientRect();
+    const s = stage.getBoundingClientRect();
+    const nearFriend = Math.abs(x - (f.left + f.width / 2 - s.left)) < 36 && Math.abs(y - (f.bottom - s.top)) < 24;
+    return nearFriend || (x > m.l && x < m.r && y > m.t && y < m.b);
   };
 
   function place() {
